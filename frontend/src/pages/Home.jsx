@@ -369,6 +369,7 @@ export default function Home() {
             </span>
             <span className="flex flex-wrap gap-x-5 gap-y-1.5">
               <Link to="/terms" className="hover:text-white">{t.termsOfUse}</Link>
+              <Link to="/faq" className="hover:text-white">{t.faqLink}</Link>
               <Link to="/privacy" className="hover:text-white">{t.homePrivacy}</Link>
               <span>
                 {t.homeWhatsappLabel} <span dir="ltr">{WHATSAPP_DISPLAY}</span>

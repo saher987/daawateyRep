@@ -39,6 +39,7 @@ const MyVenueDetail = lazy(() => import('./pages/MyVenueDetail'))
 const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const Support = lazy(() => import('./pages/Support'))
+const Faq = lazy(() => import('./pages/Faq'))
 const Register = lazy(() => import('./pages/Register'))
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
 const ResetPassword = lazy(() => import('./pages/ResetPassword'))
@@ -135,6 +136,15 @@ function App() {
                 element={
                   <Suspense fallback={<PageSpinner />}>
                     <PrivacyPolicy />
+                  </Suspense>
+                }
+              />
+              {/* Public FAQ, also read by search engines and ChatGPT. */}
+              <Route
+                path="/faq"
+                element={
+                  <Suspense fallback={<PageSpinner />}>
+                    <Faq />
                   </Suspense>
                 }
               />
