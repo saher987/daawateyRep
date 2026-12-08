@@ -389,6 +389,11 @@ const appApi = {
   async getVersionInfo() {
     return request('/api/app-version', { auth: false })
   },
+  // Audit row per app opening (backend app/routers/app_open.py). "launch"
+  // on each launch/page load, "resume" on coming back after a while.
+  recordOpen(trigger) {
+    return request('/api/app-open', { method: 'POST', body: { trigger } })
+  },
 }
 
 // --- functions.invoke ---------------------------------------------------

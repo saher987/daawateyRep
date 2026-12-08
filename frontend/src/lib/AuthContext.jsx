@@ -49,6 +49,18 @@ function claimStoredReferral(me) {
     .catch(() => {})
 }
 
+// Audit log "app opened" (backend app/routers/app_open.py): once per
+// launch/page load once the signed-in user is known, and again when the app
+// or tab comes back to the front after RESUME_AFTER_MS in the background, so
+// admins see who actually uses the app, not only fresh sign-ins (user.login).
+// Fire-and-forget: a failure here must never get in the way of the app.
+const RESUME_AFTER_MS = 5 * 60 * 1000
+let launchRecorded = false
+
+function recordAppOpen(trigger) {
+  base44.app.recordOpen(trigger).catch(() => {})
+}
+
 export const AuthProvider = ({ children }) => {
   useDarkModeSync()
   const [firebaseUser, setFirebaseUser] = useState(null)
@@ -79,12 +91,14 @@ export const AuthProvider = ({ children }) => {
       setIsAuthenticated(true)
       setAuthError(null)
       claimStoredReferral(me)
+      return true
     } catch (error) {
       console.error('Fetching /api/me failed:', error)
       setUser(null)
       setIsAuthenticated(false)
       const status = error?.status ? ` (${error.status})` : ''
       setAuthError(`${error?.message || String(error)}${status}`)
+      return false
     }
   }
 
@@ -100,9 +114,31 @@ export const AuthProvider = ({ children }) => {
         return
       }
 
-      await refreshUser()
+      const signedIn = await refreshUser()
       setIsLoadingAuth(false)
+      if (signedIn && !launchRecorded) {
+        launchRecorded = true
+        recordAppOpen('launch')
+      }
     })
+  }, [])
+
+  // Back to the front after a while (the phone app resumed, or a browser tab
+  // shown again). The WebView fires visibilitychange on Capacitor's
+  // pause/resume too, so this one listener covers web, Android and iOS.
+  useEffect(() => {
+    let hiddenAt = null
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        hiddenAt = Date.now()
+      } else if (hiddenAt !== null) {
+        const away = Date.now() - hiddenAt
+        hiddenAt = null
+        if (away >= RESUME_AFTER_MS && auth.currentUser) recordAppOpen('resume')
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
   }, [])
 
   const logout = (redirectTo) => {

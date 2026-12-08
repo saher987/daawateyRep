@@ -42,6 +42,9 @@ export default function AuditLog() {
     { key: "user.", label: t.auditFilterUsers },
     { key: "venue.,planned_wedding.", label: t.auditFilterVenues },
     { key: "provider.,provider_category.", label: t.auditFilterProviders },
+    // Every app opening/return (app/routers/app_open.py): many rows, so
+    // kept under their own filter rather than "users".
+    { key: "app.", label: t.auditFilterAppOpens },
   ];
 
   const isAdmin = user?.role === "admin";
