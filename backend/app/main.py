@@ -15,6 +15,7 @@ from app.auth import get_app_user
 from app.db import get_db
 from app.routers import (
     affiliates,
+    app_open,
     audit_log,
     checkin,
     event_requests,
@@ -66,6 +67,7 @@ app.include_router(seating.router)
 app.include_router(checkin.router)
 app.include_router(imported_invitees.router)
 app.include_router(affiliates.router)
+app.include_router(app_open.router)
 
 _allowed_origins = os.environ.get("ALLOWED_ORIGINS", "http://localhost:5173").split(",")
 
