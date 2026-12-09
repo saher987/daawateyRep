@@ -3,7 +3,7 @@ import React, { useState, useEffect, startTransition, Suspense } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
 import {
-  LayoutDashboard, CalendarHeart, Bell, Menu, X, LogOut, Sparkles, UserCircle, ChevronRight, ShieldCheck, Mail, AlertCircle, MapPin, CalendarRange, Building2, Heart, Store, Briefcase, History, Gift, HandCoins } from
+  LayoutDashboard, CalendarHeart, Bell, Menu, X, LogOut, Sparkles, UserCircle, ChevronRight, ShieldCheck, Mail, AlertCircle, MapPin, CalendarRange, Building2, Heart, Store, Briefcase, History, Gift, HandCoins, MapPinned } from
 "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -57,6 +57,7 @@ function useNavItems() {
   { path: "/venue-schedule", icon: CalendarRange, label: t.venueScheduleTitle || "לוח אולמות", venueOwner: true },
   { path: "/my-venues", icon: Building2, label: t.myVenuesManage, venueOwnerOnly: true },
   { path: "/event-requests", icon: CalendarHeart, label: t.eventRequests, privileged: true },
+  { path: "/cities", icon: MapPinned, label: t.navCities, privileged: true },
   { path: "/audit-log", icon: History, label: t.auditLog, adminRoleOnly: true },
   { path: "/profile", icon: UserCircle, label: t.profile }];
 

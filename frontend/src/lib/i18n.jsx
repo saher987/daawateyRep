@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@/lib/AuthContext';
+import { attachTranslations, loadCities, useCitiesVersion } from '@/lib/cityStore';
 
 const translations = {
   ar: {
@@ -61,6 +62,8 @@ const translations = {
       "user.deactivate": "عطّل مستخدماً",
       "user.reactivate": "أعاد تفعيل مستخدم",
       "user.login": "سجّل الدخول",
+      "city.create": "أضاف مدينة",
+      "city.update": "عدّل مدينة",
       "app.open": "فتح التطبيق",
       "app.resume": "عاد إلى التطبيق",
       "user.invite": "دعا مستخدماً",
@@ -825,6 +828,27 @@ const translations = {
     homePrivacy: "الخصوصية",
     // FAQ page (pages/Faq.jsx, /faq). Public, no login: also what search
     // engines and ChatGPT read, so answers describe only real features.
+    // Cities screen (pages/Cities.jsx)
+    navCities: "المدن",
+    citiesTitle: "المدن",
+    citiesSubtitle: "المدن التي تظهر في كل قوائم اختيار المدينة",
+    citiesAdd: "إضافة مدينة",
+    citiesNameAr: "الاسم بالعربية",
+    citiesNameHe: "الاسم بالعبرية",
+    citiesAddButton: "إضافة",
+    citiesSearch: "بحث عن مدينة",
+    citiesHidden: "مخفية",
+    citiesHide: "إخفاء من القوائم",
+    citiesShow: "إظهار في القوائم",
+    citiesEdit: "تعديل",
+    citiesSave: "حفظ",
+    citiesCancel: "إلغاء",
+    citiesAdded: "أُضيفت المدينة",
+    citiesSaved: "حُفظت التغييرات",
+    citiesExists: "هذه المدينة موجودة في القائمة",
+    citiesError: "لم يتم الحفظ، حاول مرة أخرى",
+    citiesEmpty: "لا توجد مدن",
+    citiesHiddenHint: "المدينة المخفية لا تظهر في القوائم، لكن المستخدمين والمناسبات التي اختارتها تبقى كما هي. التغييرات تصل للموقع وللتطبيق دون تحديث.",
     faqLink: "أسئلة شائعة",
     faqTitle: "أسئلة شائعة",
     faqSubtitle: "كل ما تريد معرفته عن دعوات المناسبات مع دعوتي",
@@ -1513,6 +1537,8 @@ const translations = {
       "user.deactivate": "השבית/ה משתמש",
       "user.reactivate": "הפעיל/ה משתמש מחדש",
       "user.login": "התחבר/ה",
+      "city.create": "הוסיף/ה עיר",
+      "city.update": "ערך/ה עיר",
       "app.open": "פתח/ה את האפליקציה",
       "app.resume": "חזר/ה לאפליקציה",
       "user.invite": "הזמין/ה משתמש",
@@ -2275,6 +2301,27 @@ const translations = {
     homeWhatsappLabel: "וואטסאפ",
     homePrivacy: "פרטיות",
     // FAQ page (pages/Faq.jsx, /faq): see the ar block.
+    // Cities screen (pages/Cities.jsx)
+    navCities: "ערים",
+    citiesTitle: "ערים",
+    citiesSubtitle: "הערים שמופיעות בכל רשימות בחירת העיר",
+    citiesAdd: "הוספת עיר",
+    citiesNameAr: "השם בערבית",
+    citiesNameHe: "השם בעברית",
+    citiesAddButton: "הוספה",
+    citiesSearch: "חיפוש עיר",
+    citiesHidden: "מוסתרת",
+    citiesHide: "הסתרה מהרשימות",
+    citiesShow: "הצגה ברשימות",
+    citiesEdit: "עריכה",
+    citiesSave: "שמירה",
+    citiesCancel: "ביטול",
+    citiesAdded: "העיר נוספה",
+    citiesSaved: "השינויים נשמרו",
+    citiesExists: "העיר הזאת כבר ברשימה",
+    citiesError: "לא נשמר, נסו שוב",
+    citiesEmpty: "אין ערים",
+    citiesHiddenHint: "עיר מוסתרת לא מופיעה ברשימות, אבל משתמשים ואירועים שבחרו בה נשארים כמו שהם. השינויים מגיעים לאתר ולאפליקציה בלי עדכון.",
     faqLink: "שאלות נפוצות",
     faqTitle: "שאלות נפוצות",
     faqSubtitle: "כל מה שרציתם לדעת על הזמנות לאירועים עם דעוותי",
@@ -2899,6 +2946,7 @@ const translations = {
 };
 
 export { translations };
+attachTranslations(translations);
 
 const I18nContext = createContext(translations.ar);
 
@@ -2908,7 +2956,18 @@ export function I18nProvider({ children }) {
   // preferred_language — fall back to the language last chosen on this
   // device, same as the pre-auth pages' usePublicLanguage.
   const lang = user?.preferred_language || (user ? null : readStoredLanguage()) || 'ar';
-  const t = translations[lang] || translations.ar;
+  // City names come from the server (lib/cityStore.js) and are written into
+  // `translations` under each city key; a new object on each new list makes
+  // every useT() reader re-render with the new names.
+  const citiesVersion = useCitiesVersion();
+  useEffect(() => {
+    loadCities();
+  }, []);
+  const t = useMemo(
+    () => ({ ...(translations[lang] || translations.ar) }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [lang, citiesVersion],
+  );
 
   // Persist language for public pages (e.g. InvitationPage) that can't use auth
   if (user?.preferred_language) {

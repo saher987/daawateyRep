@@ -18,6 +18,7 @@ from app.routers import (
     app_open,
     audit_log,
     checkin,
+    cities,
     event_requests,
     events,
     imported_invitees,
@@ -65,6 +66,7 @@ app.include_router(audit_log.router)
 app.include_router(whatsapp_webhook.router)
 app.include_router(seating.router)
 app.include_router(checkin.router)
+app.include_router(cities.router)
 app.include_router(imported_invitees.router)
 app.include_router(affiliates.router)
 app.include_router(app_open.router)

@@ -1329,3 +1329,26 @@ class EventPaymentUpdate(BaseModel):
 
 class VenueAffiliateExcluded(BaseModel):
     affiliate_excluded: bool
+
+
+# --- Cities (app/routers/cities.py) -----------------------------------------
+
+
+class CityOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    key: str
+    name_ar: str
+    name_he: str
+    is_active: bool
+
+
+class CityCreate(BaseModel):
+    name_ar: str = Field(min_length=1, max_length=80)
+    name_he: str = Field(min_length=1, max_length=80)
+
+
+class CityUpdate(BaseModel):
+    name_ar: str | None = Field(default=None, min_length=1, max_length=80)
+    name_he: str | None = Field(default=None, min_length=1, max_length=80)
+    is_active: bool | None = None

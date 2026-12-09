@@ -953,3 +953,27 @@ class AffiliateCommission(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=datetime.utcnow
     )
+
+
+class City(Base):
+    """The city list behind every city picker (frontend CitySelect), kept
+    here so an admin can add or rename one from the Cities screen without a
+    new app version. `key` is what users/events/venues/... store in their
+    city/town columns; it never changes once created. Seeded by migration
+    0034 from the list that used to live in frontend/src/lib/cities.js.
+    Hidden cities (is_active False) leave the pickers but keep their names,
+    so rows that already use them still read correctly. "other" is not a
+    row: the frontend always adds it last."""
+
+    __tablename__ = "cities"
+
+    key: Mapped[str] = mapped_column(String, primary_key=True)
+    name_ar: Mapped[str] = mapped_column(String, nullable=False)
+    name_he: Mapped[str] = mapped_column(String, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=datetime.utcnow
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=datetime.utcnow, onupdate=datetime.utcnow
+    )

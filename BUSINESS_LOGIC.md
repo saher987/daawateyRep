@@ -75,6 +75,7 @@ Base44's `User` entity was built-in to the platform (roles, invite-by-email,
 | `event_requests` | `title`, `details`, `requester_name`, `requester_phone`, `requester_email`, `requester_uid` (addition), `status` enum (incl. `in_review`), `admin_notes` |
 | `notifications` | `event_id` FK, `recipient_id` FK, `type` enum, `title`, `message`, `target_user_email`, `is_read` |
 | `otp_verifications` | `phone`, `otp_code`, `expires_at`, `is_used` |
+| `cities` | `key` (stored in users/events/venues city columns), `name_ar`, `name_he`, `is_active`. Managed on the Cities screen (`/cities`, admin/manager); the frontend loads it at start (`lib/cityStore.js`), so a new city needs no app release. Seeded by migration 0034 |
 
 ### Deliberate deviations from the original schema
 
