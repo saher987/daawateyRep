@@ -40,6 +40,7 @@ const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const Support = lazy(() => import('./pages/Support'))
 const Faq = lazy(() => import('./pages/Faq'))
+const Cities = lazy(() => import('./pages/Cities'))
 const Register = lazy(() => import('./pages/Register'))
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword'))
 const ResetPassword = lazy(() => import('./pages/ResetPassword'))
@@ -229,6 +230,15 @@ function App() {
                     element={
                       <Suspense fallback={<PageSpinner />}>
                         <Users />
+                      </Suspense>
+                    }
+                  />
+                  {/* Admin/manager: the city list (pages/Cities.jsx). */}
+                  <Route
+                    path="/cities"
+                    element={
+                      <Suspense fallback={<PageSpinner />}>
+                        <Cities />
                       </Suspense>
                     }
                   />

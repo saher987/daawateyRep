@@ -734,6 +734,13 @@ export const base44 = {
   myInvitations: myInvitationsApi,
   providers: providersApi,
   affiliates: affiliatesApi,
+  // City list (backend app/routers/cities.py, lib/cityStore.js). list is
+  // public; create/update are admin/manager (Cities screen).
+  cities: {
+    list: () => request('/api/cities', { auth: false }),
+    create: (data) => request('/api/cities', { method: 'POST', body: data }),
+    update: (key, data) => request(`/api/cities/${encodeURIComponent(key)}`, { method: 'PUT', body: data }),
+  },
   // Admin only — see backend app/routers/audit_log.py.
   auditLog: {
     list: (params) => request('/api/audit-log', { params }),

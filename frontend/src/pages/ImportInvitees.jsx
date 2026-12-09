@@ -13,7 +13,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useT, translations } from "@/lib/i18n";
-import { CITY_KEYS } from "@/lib/cities";
+import { getAllCityKeys } from "@/lib/cityStore";
 import SuffixPicker from "@/components/events/SuffixPicker";
 import { CalendarHeart, Check, FileSpreadsheet, Send, CheckCircle2, Pencil, Phone, MapPin, Trash2, Users as UsersIcon, Search, UserPlus, X, Download } from "lucide-react";
 import CitySelect from "@/components/shared/CitySelect";
@@ -44,7 +44,7 @@ const FIELD_ORDER = ["nickname", "first_name", "last_name", "name_suffix", "phon
 // The example file behind "download example file": headers in the host's
 // language, each one an entry of HEADER_ALIASES above so the same file
 // imports back unchanged, plus three sample rows to overwrite. Side values
-// are words parseSide() knows and cities are labels CITY_LOOKUP knows.
+// are words parseSide() knows and cities are labels cityLookup() knows.
 const TEMPLATE_HEADERS = {
   ar: { nickname: "اللقب", first_name: "الاسم الأول", last_name: "اسم العائلة", name_suffix: "إضافة", phone: "رقم الهاتف", city: "المدينة", guests_count: "عدد المدعوين", side: "الطرف", group_label: "المجموعة" },
   he: { nickname: "כינוי", first_name: "שם פרטי", last_name: "שם משפחה", name_suffix: "תוספת", phone: "טלפון", city: "עיר", guests_count: "מספר אורחים", side: "צד", group_label: "קבוצה" },
@@ -84,9 +84,11 @@ async function buildTemplateFile(lang, withSide) {
 }
 
 // City cell (Arabic label, Hebrew label, or the key itself) → city key.
-const CITY_LOOKUP = (() => {
+// Built on use, not at load: the list comes from the server (cityStore.js)
+// and may arrive after this module loads.
+function cityLookup() {
   const map = new Map();
-  for (const key of CITY_KEYS) {
+  for (const key of getAllCityKeys()) {
     map.set(key, key);
     for (const lang of ["ar", "he"]) {
       const label = translations[lang][key];
@@ -94,7 +96,7 @@ const CITY_LOOKUP = (() => {
     }
   }
   return map;
-})();
+}
 
 const clean = (value) => (value == null ? "" : String(value).replace(/ /g, " ").replace(/\s+/g, " ").trim());
 
@@ -119,6 +121,7 @@ function parseRows(sheet) {
   // side/group columns, so existing files keep importing the same way.
   if (!hasHeader) FIELD_ORDER.forEach((field, i) => (columns[field] = i));
 
+  const cities = cityLookup();
   return sheet
     .slice(hasHeader ? 1 : 0)
     .map((cells, i) => {
@@ -135,7 +138,7 @@ function parseRows(sheet) {
         name_suffix: clean(get("name_suffix")),
         phone: normalizePhone(get("phone")),
         // An empty city cell stays empty — no default town.
-        city: cityText ? CITY_LOOKUP.get(cityText) || null : null,
+        city: cityText ? cities.get(cityText) || null : null,
         cityText,
         guests_count: Number.isFinite(guests) && guests >= 1 ? guests : 1,
         // A side typed in the file wins over the "side for this file" picker.
