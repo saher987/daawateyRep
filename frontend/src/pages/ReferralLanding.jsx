@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Gift, Loader2 } from "lucide-react";
-import logoUrl from "@/assets/logo.png";
+import BrandLogo from "@/components/shared/BrandLogo";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useT } from "@/lib/i18n";
@@ -39,7 +39,7 @@ export default function ReferralLanding() {
   return (
     <div dir="rtl" className="min-h-screen bg-background flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm text-center space-y-6">
-        <img src={logoUrl} alt="" className="w-16 h-16 mx-auto" />
+        <div className="flex justify-center"><BrandLogo className="h-20" /></div>
         {isLoading ? (
           <Loader2 className="w-6 h-6 animate-spin mx-auto text-muted-foreground" />
         ) : isError || !affiliate ? (

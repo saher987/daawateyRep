@@ -1,4 +1,4 @@
-import logoUrl from "@/assets/logo.png";
+import BrandLogo from "@/components/shared/BrandLogo";
 import React, { useState, useEffect, startTransition, Suspense } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
@@ -188,12 +188,9 @@ export default function AppLayout() {
         <div className="p-6 border-b border-border">
           <div className="flex items-center justify-between">
             {/* The logo leads to the home page ("/", pages/Home.jsx). */}
-            <Link to="/" onClick={() => setSidebarOpen(false)} className="flex items-center gap-3 rounded-xl">
-              <img src={logoUrl} alt="" className="w-10 h-10 shrink-0" />
-              <div>
-                <h1 className="font-display text-lg font-bold text-foreground">دعوتي</h1>
-                <p className="text-xs text-muted-foreground">{t.smartInvitations}</p>
-              </div>
+            <Link to="/" onClick={() => setSidebarOpen(false)} className="flex flex-col items-start gap-1 rounded-xl">
+              <BrandLogo className="h-12" />
+              <p className="text-xs text-muted-foreground">{t.smartInvitations}</p>
             </Link>
             <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setSidebarOpen(false)} aria-label={t.closeMenu}>
               <X className="w-5 h-5" />
@@ -332,8 +329,7 @@ export default function AppLayout() {
           </Button>
           }
           <Link to="/" className="flex items-center gap-2 min-h-11 lg:hidden">
-            <img src={logoUrl} alt="" className="w-8 h-8" />
-            <span className="font-display font-bold text-foreground">دعوتي</span>
+            <BrandLogo className="h-9" />
           </Link>
           <div className="flex-1" />
           <Button variant="ghost" size="icon" className="relative" asChild>
