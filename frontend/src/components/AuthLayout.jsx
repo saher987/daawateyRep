@@ -1,7 +1,7 @@
 // Ported unchanged from the original Base44 app (zaffaf/src/components/AuthLayout.jsx) —
 // the card-with-icon-header shell shared by Login/Register/ForgotPassword/etc there.
 import React from "react";
-import logoUrl from "@/assets/logo.png";
+import BrandLogo from "@/components/shared/BrandLogo";
 import { Link } from "react-router-dom";
 import AuthLanguageToggle from "./AuthLanguageToggle";
 
@@ -24,8 +24,7 @@ export default function AuthLayout({
         {/* Back to the home page from login / register / password pages. */}
         <div className="text-center mb-6">
           <Link to="/" className="inline-flex items-center gap-2 min-h-11 px-2 rounded-xl">
-            <img src={logoUrl} alt="" className="w-9 h-9" />
-            <span className="font-display text-xl font-bold text-foreground">دعوتي</span>
+            <BrandLogo className="h-12" />
           </Link>
         </div>
         <div className="text-center mb-10">

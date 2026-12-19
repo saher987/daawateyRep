@@ -8,7 +8,7 @@ import { Link } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
 import { translations, usePublicLanguage } from "@/lib/i18n";
 import AuthLanguageToggle from "@/components/AuthLanguageToggle";
-import logoUrl from "@/assets/logo.png";
+import BrandLogo from "@/components/shared/BrandLogo";
 
 // Same WhatsApp line as the home page's "start your event" button.
 const WHATSAPP_NUMBER = "972545641116";
@@ -25,7 +25,7 @@ export default function Faq() {
         <AuthLanguageToggle lang={lang} onChange={setLang} />
         <header className="text-center space-y-2 mb-8">
           <Link to="/" aria-label={t.faqBackHome} className="inline-block">
-            <img src={logoUrl} alt="" className="w-14 h-14 mx-auto" />
+            <span className="flex justify-center"><BrandLogo className="h-16" /></span>
           </Link>
           <h1 className="text-3xl font-display font-bold">{t.faqTitle}</h1>
           <p className="text-muted-foreground">{t.faqSubtitle}</p>

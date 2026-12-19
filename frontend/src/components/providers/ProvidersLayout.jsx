@@ -1,4 +1,4 @@
-import logoUrl from "@/assets/logo.png";
+import BrandLogo from "@/components/shared/BrandLogo";
 import React, { Suspense } from "react";
 import { Link, Outlet } from "react-router-dom";
 import { useAuth } from "@/lib/AuthContext";
@@ -44,8 +44,7 @@ function GuestShell() {
           {/* To the home page, so a visitor who came from a shared provider
               link can discover the app. */}
           <Link to="/" className="flex items-center gap-2 min-h-11">
-            <img src={logoUrl} alt="" className="w-8 h-8" />
-            <span className="font-display font-bold text-foreground">دعوتي</span>
+            <BrandLogo className="h-9" />
           </Link>
           <div className="flex-1" />
           <div className="flex items-center gap-1 bg-muted rounded-xl p-1">

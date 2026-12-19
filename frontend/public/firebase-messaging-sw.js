@@ -30,7 +30,7 @@ messaging.onBackgroundMessage((payload) => {
   const title = payload.notification?.title || 'דעוותי';
   self.registration.showNotification(title, {
     body: payload.notification?.body,
-    icon: '/favicon.svg',
+    icon: '/icon-192.png',
     data: payload.data,
   });
 });
